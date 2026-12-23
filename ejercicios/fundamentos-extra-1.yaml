@@ -1,0 +1,117 @@
+id: fundamentos-extra-1
+unit: 01-fundamentos
+title: Fundamentos — práctica extra 1
+version: 1
+exercises:
+  - id: banco-fund-tipo-promedio
+    type: mcq
+    title: Promedio con decimales
+    concepts: [division-entera, tipos-de-datos]
+    difficulty: 2
+    prompt: |
+      Quieres el promedio de `int a = 7` e `int b = 8` **con decimales** (`7.5`).
+      ¿Cuál línea lo calcula bien?
+    options:
+      - '`double p = (a + b) / 2;`'
+      - '`double p = (a + b) / 2.0;`'
+      - '`int p = (a + b) / 2.0;`'
+      - '`double p = a + b / 2;`'
+    answer: 1
+    hints:
+      - Si los dos lados de `/` son enteros, la división descarta los decimales.
+    explanation: |
+      `(a + b) / 2` divide dos enteros y da `7`; guardarlo después en un `double` no recupera el `.5`.
+      Con `2.0` la división ya es con decimales y da `7.5`. La última opción, además, divide solo `b`.
+
+  - id: banco-fund-predict-modulo
+    type: predict_output
+    title: Resto y cociente
+    concepts: [modulo, division-entera]
+    difficulty: 2
+    prompt: ¿Qué imprime este programa? Escribe la salida exacta.
+    code: |
+      #include <iostream>
+      using namespace std;
+
+      int main() {
+          int total = 47;
+          cout << total / 10 << " " << total % 10 << endl;
+          cout << total % 5 << endl;
+          return 0;
+      }
+    expectedOutput: |
+      4 7
+      2
+    explanation: |
+      `47 / 10` es `4` (división entera) y `47 % 10` es `7`, el resto. `47 % 5` es `2`, porque `45` es múltiplo de 5.
+
+  - id: banco-fund-fill-area
+    type: fill_blank
+    title: Área de un rectángulo
+    concepts: [cin, operadores-aritmeticos]
+    difficulty: 1
+    prompt: Completa el programa para que lea la base y la altura e imprima el área.
+    code: |
+      #include <iostream>
+      using namespace std;
+
+      int main() {
+          int base, altura;
+          cin ___ base >> altura;
+          cout << base ___ altura << endl;
+          return 0;
+      }
+    blanks:
+      - ['>>']
+      - ['*']
+    tests:
+      - stdin: '3 4'
+        expectedStdout: '12'
+      - stdin: '10 2'
+        expectedStdout: '20'
+    explanation: '`cin >>` lee del teclado y `*` multiplica: el área es base por altura.'
+
+  - id: banco-fund-write-minutos
+    type: write_code
+    title: Minutos a horas
+    concepts: [division-entera, modulo, cout]
+    difficulty: 2
+    prompt: |
+      Lee una cantidad de minutos e imprime cuántas **horas** y cuántos **minutos** son,
+      con el formato `H h M min`.
+
+      Por ejemplo, con `135` debe imprimir `2 h 15 min`.
+    starterCode: |
+      #include <iostream>
+      using namespace std;
+
+      int main() {
+          int minutos;
+          cin >> minutos;
+          // Calcula las horas y los minutos que sobran
+
+          return 0;
+      }
+    solution: |
+      #include <iostream>
+      using namespace std;
+
+      int main() {
+          int minutos;
+          cin >> minutos;
+          cout << minutos / 60 << " h " << minutos % 60 << " min" << endl;
+          return 0;
+      }
+    tests:
+      - stdin: '135'
+        expectedStdout: '2 h 15 min'
+      - stdin: '60'
+        expectedStdout: '1 h 0 min'
+      - stdin: '59'
+        expectedStdout: '0 h 59 min'
+    hints:
+      - Una hora tiene 60 minutos. ¿Qué operador te da las horas completas?
+      - '`minutos / 60` son las horas y `minutos % 60` los minutos que sobran.'
+    explanation: |
+      La división entera `/ 60` cuenta las horas completas y el módulo `% 60` da los minutos que no
+      alcanzan para otra hora.

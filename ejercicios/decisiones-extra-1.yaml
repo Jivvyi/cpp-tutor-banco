@@ -1,0 +1,151 @@
+id: decisiones-extra-1
+unit: 02-if-switch
+title: Decisiones — práctica extra 1
+version: 1
+exercises:
+  - id: banco-dec-predict-else-if
+    type: predict_output
+    title: ¿Qué rama se ejecuta?
+    concepts: [else-if, operadores-comparacion]
+    difficulty: 2
+    prompt: ¿Qué imprime este programa? Escribe la salida exacta.
+    code: |
+      #include <iostream>
+      using namespace std;
+
+      int main() {
+          int t = 25;
+          if (t > 30) {
+              cout << "calor" << endl;
+          } else if (t > 20) {
+              cout << "templado" << endl;
+          } else if (t > 10) {
+              cout << "fresco" << endl;
+          } else {
+              cout << "frio" << endl;
+          }
+          return 0;
+      }
+    expectedOutput: templado
+    explanation: |
+      Las condiciones se revisan en orden y solo se ejecuta la **primera** verdadera: `25 > 30` es falso,
+      `25 > 20` es verdadero, así que imprime `templado` y no mira las demás (aunque `25 > 10` también sea cierto).
+
+  - id: banco-dec-fix-igualdad
+    type: fix_bug
+    title: El número secreto
+    concepts: [if-else, operadores-comparacion]
+    difficulty: 2
+    prompt: |
+      El programa debería decir `acertaste` solo si el número es `7`, pero siempre dice `acertaste`.
+      Encuentra el error y corrígelo.
+    starterCode: |
+      #include <iostream>
+      using namespace std;
+
+      int main() {
+          int n;
+          cin >> n;
+          if (n = 7) {
+              cout << "acertaste" << endl;
+          } else {
+              cout << "fallaste" << endl;
+          }
+          return 0;
+      }
+    solution: |
+      #include <iostream>
+      using namespace std;
+
+      int main() {
+          int n;
+          cin >> n;
+          if (n == 7) {
+              cout << "acertaste" << endl;
+          } else {
+              cout << "fallaste" << endl;
+          }
+          return 0;
+      }
+    tests:
+      - stdin: '7'
+        expectedStdout: 'acertaste'
+      - stdin: '3'
+        expectedStdout: 'fallaste'
+    hints:
+      - Fíjate en el operador dentro del `if`.
+      - '`=` asigna un valor; para comparar se usa `==`.'
+    explanation: |
+      `n = 7` **asigna** 7 a `n` y vale 7, que cuenta como verdadero: por eso siempre entraba al `if`.
+      Para comparar se usa `n == 7`.
+
+  - id: banco-dec-write-signo
+    type: write_code
+    title: Positivo, negativo o cero
+    concepts: [else-if]
+    difficulty: 1
+    prompt: |
+      Lee un entero e imprime `positivo`, `negativo` o `cero`.
+    starterCode: |
+      #include <iostream>
+      using namespace std;
+
+      int main() {
+          int n;
+          cin >> n;
+
+          return 0;
+      }
+    solution: |
+      #include <iostream>
+      using namespace std;
+
+      int main() {
+          int n;
+          cin >> n;
+          if (n > 0) {
+              cout << "positivo" << endl;
+          } else if (n < 0) {
+              cout << "negativo" << endl;
+          } else {
+              cout << "cero" << endl;
+          }
+          return 0;
+      }
+    tests:
+      - stdin: '5'
+        expectedStdout: 'positivo'
+      - stdin: '-3'
+        expectedStdout: 'negativo'
+      - stdin: '0'
+        expectedStdout: 'cero'
+    hints:
+      - Necesitas tres casos. ¿Cuál dejas para el `else` final?
+    explanation: |
+      Con `if`, `else if` y `else` cubres los tres casos; el `else` final atrapa el único que queda: el cero.
+
+  - id: banco-dec-mcq-switch-break
+    type: mcq
+    title: El break olvidado
+    concepts: [switch]
+    difficulty: 2
+    prompt: ¿Qué imprime este código si `op` vale `2`?
+    code: |
+      switch (op) {
+          case 1: cout << "uno ";
+          case 2: cout << "dos ";
+          case 3: cout << "tres ";
+                  break;
+          default: cout << "otro ";
+      }
+    options:
+      - '`dos `'
+      - '`dos tres `'
+      - '`dos tres otro `'
+      - '`uno dos tres `'
+    answer: 1
+    hints:
+      - Sin `break`, el `switch` sigue con el siguiente `case`.
+    explanation: |
+      Entra en `case 2`, imprime `dos ` y, como no hay `break`, sigue con `case 3` e imprime `tres `.
+      Ahí sí hay `break`, así que se detiene antes del `default`.
